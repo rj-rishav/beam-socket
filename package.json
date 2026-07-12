@@ -1,9 +1,14 @@
 {
   "name": "beamsocket-monorepo",
   "private": true,
-  "workspaces": ["packages/*"],
+  "workspaces": [
+    "packages/*"
+  ],
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  },
   "scripts": {
-    "build": "npm run build -w beamsocket",
+    "build": "node init && npm run build -w beamsocket",
     "test": "npm run test -w beamsocket",
     "typecheck": "npm run typecheck -w beamsocket"
   }
