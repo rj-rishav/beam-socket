@@ -5,3 +5,4 @@ dist/
 spike/results/
 npm-debug.log*
 .DS_Store
+config.bat
