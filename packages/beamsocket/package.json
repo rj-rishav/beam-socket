@@ -6,7 +6,10 @@
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist", "native"],
+  "files": [
+    "dist",
+    "native"
+  ],
   "napi": {
     "binaryName": "beamsocket",
     "targets": [
@@ -19,8 +22,8 @@
     ]
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "build:native": "cargo build -p beamsocket-node --release --features napi && node scripts/copy-native.mjs",
+    "build": "node init && tsc -p tsconfig.json",
+    "build:native": "node init && cargo build -p beamsocket-node --release --features napi && node scripts/copy-native.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node scripts/run-tests.mjs"
   },
